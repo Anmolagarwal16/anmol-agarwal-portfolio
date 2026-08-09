@@ -1,12 +1,6 @@
+
 // ─────────────────────────────────────────────────────────────
-// SINGLE SOURCE OF TRUTH — every value below is taken directly
-// from Anmol Agarwal's resume. Nothing here is invented.
-//
-// NOTE: The resume's LinkedIn/GitHub header links and the GitHub
-// links listed under each project are placeholders in the PDF
-// (they point to bare "linkedin.com/in/" and "github.com/" with
-// no username, and the project links aren't hyperlinked at all).
-// Fill in the real URLs below before shipping.
+// SINGLE SOURCE OF TRUTH — Anmol Agarwal Portfolio Data
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -16,7 +10,6 @@ export const profile = {
   phone: '+91 79064 02920',
   email: 'anmolagrval9917@gmail.com',
 
-  // Add your real URLs when available
   linkedin: 'https://www.linkedin.com/in/anmol-agarwal-556105298/',
   github: 'https://github.com/Anmolagarwal16',
 
@@ -40,8 +33,8 @@ export const profile = {
 };
 
 export const stats = [
-  { label: 'Projects Shipped', value: 3, suffix: '' },
-  { label: 'Certifications', value: 3, suffix: '' },
+  { label: 'Projects Shipped', value: 4, suffix: '' },
+  { label: 'Certifications', value: 12, suffix: '' },
   { label: 'Core Technologies', value: 13, suffix: '+' },
   { label: 'Academic Score', value: 83.3, suffix: '%' },
 ];
@@ -49,7 +42,7 @@ export const stats = [
 export type SkillCategory = {
   id: string;
   label: string;
-  query: string; // a short "what it's for" line, console-style
+  query: string;
   skills: string[];
 };
 
@@ -129,7 +122,8 @@ export type EducationItem = {
 export const education: EducationItem[] = [
   {
     degree: 'Bachelor of Technology (B.Tech) — CSE, Data Science',
-    institution: 'Raj Kumar Goel Institute of Technology (RKGIT), Ghaziabad',
+    institution:
+      'Raj Kumar Goel Institute of Technology (RKGIT), Ghaziabad',
     duration: '2022 – 2026',
     score: '83.3%',
   },
@@ -159,6 +153,33 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'personal-portfolio',
+    name: 'Personal Portfolio Website',
+    description:
+      'A modern, responsive personal portfolio website showcasing my skills, experience, projects, education, certifications, and professional profile.',
+    features: [
+      'Built a responsive portfolio using Next.js, React, TypeScript, and Tailwind CSS',
+      'Implemented interactive sections for skills, experience, projects, education, certifications, and contact',
+      'Integrated Web3Forms to enable functional contact-form submissions',
+      'Used AI-assisted development with Claude AI for code generation, debugging, and UI improvements',
+      'Deployed the production website on Vercel with GitHub integration and automatic deployments',
+    ],
+    tech: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Framer Motion',
+      'Web3Forms',
+      'Vercel',
+    ],
+    github:
+      'https://github.com/Anmolagarwal16/anmol-agarwal-portfolio',
+    demo:
+      'https://anmol-agarwal-portfolio-mu.vercel.app',
+  },
+
+  {
     id: 'plant-growth-powerbi',
     name: 'Predicting Plant Growth Using Power BI',
     description:
@@ -169,9 +190,10 @@ export const projects: Project[] = [
       'Made complex metrics accessible to non-technical stakeholders',
     ],
     tech: ['Power BI', 'DAX', 'Data Modeling'],
-    github: '#', // TODO: resume references a GitHub link but it isn't hyperlinked — add the real URL
+    github: '#',
     demo: null,
   },
+
   {
     id: 'heart-disease-prediction',
     name: 'Heart Disease Prediction Model Using Machine Learning',
@@ -182,10 +204,17 @@ export const projects: Project[] = [
       'Executed end-to-end preprocessing: EDA, missing-attribute handling, and feature scaling',
       'Applied statistical validation protocols to evaluate accuracy and precision matrix parameters',
     ],
-    tech: ['Python', 'Scikit-Learn', 'Pandas', 'NumPy', 'EDA'],
-    github: '#', // TODO: add the real repository URL
+    tech: [
+      'Python',
+      'Scikit-Learn',
+      'Pandas',
+      'NumPy',
+      'EDA',
+    ],
+    github: '#',
     demo: null,
   },
+
   {
     id: 'food-delivery-frontend',
     name: 'Food Delivery Web Application (Frontend)',
@@ -196,7 +225,7 @@ export const projects: Project[] = [
       'Implemented clean UI/UX using structured HTML, CSS, and JavaScript',
     ],
     tech: ['HTML5', 'CSS3', 'JavaScript'],
-    github: '#', // TODO: add the real repository URL
+    github: '#',
     demo: null,
   },
 ];
@@ -208,13 +237,55 @@ export type Certification = {
 };
 
 export const certifications: Certification[] = [
-  { name: 'Data Analytics with Python', issuer: 'NPTEL' },
+  {
+    name: 'Data Structures and Algorithms Using Java',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Programming in Java',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Data Analytics with Python',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Introduction to Internet of Things',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Design and Analysis of Algorithms',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Introduction to Machine Learning',
+    issuer: 'NPTEL',
+  },
+  {
+    name: 'Certificate of Appreciation – CoderClash',
+    issuer: 'CoderClash',
+  },
+  {
+    name: 'Contribution to DataQuest for the Past 3 Years',
+    issuer: 'DataQuest',
+  },
+  {
+    name: 'Certificate of Achievement – 3rd Position in Tech Trivia',
+    issuer: 'Tech Trivia',
+  },
   {
     name: 'Experiential Learning: Data Visualization',
     issuer: 'FutureSkills Prime',
     score: '89.50%',
   },
-  { name: 'Data Engineering & Visualization Track', issuer: 'HCLTech' },
+  {
+    name: 'Data Engineering & Visualization Track',
+    issuer: 'HCLTech',
+  },
+  {
+    name: 'Generative AI Foundation Certificate',
+    issuer: 'upGrad in collaboration with Microsoft',
+  },
 ];
 
 export type Service = {
