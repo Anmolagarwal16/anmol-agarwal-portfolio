@@ -2,30 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* =========================================
+   DARK THEME
+   ========================================= */
+
 :root {
-  /* Dark theme (default) — "night console" palette */
-  --base: 8 11 15;            /* #080B0F */
-  --surface: 15 21 27;        /* #0F151B */
-  --surface-raised: 20 27 35; /* #141B23 */
-  --ink: 228 235 240;         /* #E4EBF0 */
-  --ink-muted: 138 151 163;   /* #8A97A3 */
-  --line: 40 54 66;           /* #283642 */
-  --cyan: 94 234 212;         /* #5EEAD4 */
-  --violet: 167 139 250;      /* #A78BFA */
-  --amber: 245 165 36;        /* #F5A524 */
+  --base: 7 10 18;
+  --surface: 13 20 32;
+  --surface-raised: 22 32 48;
+
+  --ink: 241 245 249;
+  --ink-muted: 148 163 184;
+
+  --line: 51 65 85;
+
+  --cyan: 45 212 191;
+  --violet: 129 140 248;
+  --amber: 251 191 36;
 }
 
+/* =========================================
+   LIGHT THEME
+   ========================================= */
+
 html.light {
-  --base: 246 248 250;        /* #F6F8FA */
-  --surface: 255 255 255;     /* #FFFFFF */
-  --surface-raised: 255 255 255;
-  --ink: 15 23 31;            /* #0F171F */
-  --ink-muted: 90 103 116;    /* #5A6774 */
-  --line: 224 230 236;        /* #E0E6EC */
-  --cyan: 13 148 136;         /* #0D9488 */
-  --violet: 124 58 237;       /* #7C3AED */
-  --amber: 217 119 6;         /* #D97706 */
+  --base: 248 250 252;
+  --surface: 255 255 255;
+  --surface-raised: 241 245 249;
+
+  --ink: 15 23 42;
+  --ink-muted: 71 85 105;
+
+  --line: 203 213 225;
+
+  --cyan: 13 148 136;
+  --violet: 109 40 217;
+  --amber: 217 119 6;
 }
+
+/* =========================================
+   GLOBAL
+   ========================================= */
 
 * {
   border-color: rgb(var(--line));
@@ -40,53 +57,136 @@ body {
   color: rgb(var(--ink));
 }
 
+/* =========================================
+   TEXT COLORS
+   ========================================= */
+
+/* Main text */
+.text-ink {
+  color: rgb(var(--ink)) !important;
+}
+
+/* Secondary text */
+.text-ink-muted {
+  color: rgb(var(--ink-muted)) !important;
+}
+
+/* Dark mode */
+html:not(.light) {
+  color: rgb(241 245 249);
+}
+
+html:not(.light) h1,
+html:not(.light) h2,
+html:not(.light) h3,
+html:not(.light) h4,
+html:not(.light) h5,
+html:not(.light) h6 {
+  color: rgb(241 245 249);
+}
+
+html:not(.light) p {
+  color: rgb(148 163 184);
+}
+
+/* Light mode */
+html.light {
+  color: rgb(15 23 42);
+}
+
+html.light h1,
+html.light h2,
+html.light h3,
+html.light h4,
+html.light h5,
+html.light h6 {
+  color: rgb(15 23 42);
+}
+
+html.light p {
+  color: rgb(71 85 105);
+}
+
+/* =========================================
+   SELECTION
+   ========================================= */
+
 ::selection {
   background-color: rgb(var(--cyan) / 0.25);
   color: rgb(var(--ink));
 }
 
-/* Scrollbar */
+/* =========================================
+   SCROLLBAR
+   ========================================= */
+
 ::-webkit-scrollbar {
   width: 10px;
 }
+
 ::-webkit-scrollbar-track {
   background: rgb(var(--base));
 }
+
 ::-webkit-scrollbar-thumb {
   background: rgb(var(--line));
   border-radius: 999px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: rgb(var(--ink-muted));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
+/* =========================================
+   GLASS
+   ========================================= */
 
 .glass {
-  background: linear-gradient(180deg, rgb(var(--surface) / 0.72), rgb(var(--surface) / 0.5));
+  background: linear-gradient(
+    180deg,
+    rgb(var(--surface) / 0.82),
+    rgb(var(--surface) / 0.62)
+  );
+
   backdrop-filter: blur(16px) saturate(140%);
   -webkit-backdrop-filter: blur(16px) saturate(140%);
+
   border: 1px solid rgb(var(--line) / 0.8);
 }
 
+/* =========================================
+   GRADIENT TEXT
+   ========================================= */
+
 .text-gradient {
-  background-image: linear-gradient(100deg, rgb(var(--cyan)), rgb(var(--violet)));
+  background-image: linear-gradient(
+    100deg,
+    rgb(var(--cyan)),
+    rgb(var(--violet))
+  );
+
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+
+  color: transparent !important;
 }
 
+/* =========================================
+   DOT GRID
+   ========================================= */
+
 .dot-grid {
-  background-image: radial-gradient(rgb(var(--line) / 0.7) 1px, transparent 1px);
+  background-image: radial-gradient(
+    rgb(var(--line) / 0.7) 1px,
+    transparent 1px
+  );
+
   background-size: 26px 26px;
 }
+
+/* =========================================
+   FOCUS RING
+   ========================================= */
 
 .focus-ring:focus-visible {
   outline: 2px solid rgb(var(--cyan));
@@ -94,15 +194,38 @@ body {
   border-radius: 6px;
 }
 
+/* =========================================
+   SECTION PADDING
+   ========================================= */
+
 .section-pad {
   padding-top: clamp(4rem, 8vw, 7rem);
   padding-bottom: clamp(4rem, 8vw, 7rem);
 }
+
+/* =========================================
+   EYEBROW
+   ========================================= */
 
 .eyebrow {
   font-family: var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   font-size: 0.72rem;
-  color: rgb(var(--cyan));
+  color: rgb(var(--cyan)) !important;
+}
+
+/* =========================================
+   REDUCED MOTION
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

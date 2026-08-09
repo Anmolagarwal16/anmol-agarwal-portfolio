@@ -50,7 +50,7 @@ export default function TechStack() {
     <section aria-labelledby="tech-stack-heading" className="section-pad relative overflow-hidden">
       <div className="container">
         <SectionHeading
-          eyebrow="02 · Tech Graph"
+          eyebrow="03 · Tech Graph"
           title="How the pieces connect"
           description="Hover or tab through a node to see where it fits."
         />

@@ -13,7 +13,7 @@ export default function Skills() {
     <section id="skills" className="section-pad relative">
       <div className="container">
         <SectionHeading
-          eyebrow="01 · Skills"
+          eyebrow="02 · Skills"
           title="A toolkit built for the full data lifecycle"
           description="From cleaning raw tables to shipping a model or a dashboard someone actually uses."
         />

@@ -7,9 +7,9 @@ export default function About() {
     <section id="about" className="section-pad relative">
       <div className="container">
         <SectionHeading
-          eyebrow="00 · About"
-          title="Grounded in data, curious about everything it can explain"
-        />
+  eyebrow="01 · About"
+  title="Grounded in data, curious about everything it can explain"
+/>
 
         <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
           <Reveal className="mx-auto w-full max-w-xs">

@@ -7,7 +7,7 @@ export default function Experience() {
     <section id="experience" className="section-pad relative">
       <div className="container">
         <SectionHeading
-          eyebrow="03 · Experience"
+          eyebrow="04 · Experience"
           title="Time on the job"
           description="Where I've applied data skills in a real, cross-functional environment."
         />

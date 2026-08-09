@@ -23,9 +23,9 @@ export default function Home() {
         <Skills />
         <TechStack />
         <Experience />
+        <Projects/>
         <Certifications />
         <Education />
-        <Projects />
         <Services />
         <Contact />
       </main>

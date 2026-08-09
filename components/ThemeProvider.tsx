@@ -1,31 +1,65 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from 'react';
 
 type Theme = 'dark' | 'light';
 
-const ThemeContext = createContext<{
+type ThemeContextType = {
   theme: Theme;
   toggle: () => void;
-}>({ theme: 'dark', toggle: () => {} });
+};
 
-export function ThemeProvider({ children }: { children: React.ReactNode }) {
+const ThemeContext = createContext<ThemeContextType>({
+  theme: 'dark',
+  toggle: () => {},
+});
+
+export function ThemeProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [theme, setTheme] = useState<Theme>('dark');
 
   useEffect(() => {
-    const stored = (localStorage.getItem('theme') as Theme) || 'dark';
-    setTheme(stored);
+    const storedTheme = localStorage.getItem('theme') as Theme | null;
+
+    const initialTheme: Theme =
+      storedTheme === 'light' ? 'light' : 'dark';
+
+    setTheme(initialTheme);
+
+    document.documentElement.classList.toggle(
+      'light',
+      initialTheme === 'light'
+    );
   }, []);
 
   const toggle = () => {
-    const next: Theme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(next);
-    localStorage.setItem('theme', next);
-    document.documentElement.classList.toggle('light', next === 'light');
+    setTheme((currentTheme) => {
+      const nextTheme: Theme =
+        currentTheme === 'dark' ? 'light' : 'dark';
+
+      localStorage.setItem('theme', nextTheme);
+
+      document.documentElement.classList.toggle(
+        'light',
+        nextTheme === 'light'
+      );
+
+      return nextTheme;
+    });
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggle }}>{children}</ThemeContext.Provider>
+    <ThemeContext.Provider value={{ theme, toggle }}>
+      {children}
+    </ThemeContext.Provider>
   );
 }
 

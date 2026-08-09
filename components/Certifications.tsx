@@ -6,7 +6,7 @@ export default function Certifications() {
   return (
     <section id="certifications" className="section-pad relative">
       <div className="container">
-        <SectionHeading eyebrow="05 · Certifications" title="Continued learning" />
+        <SectionHeading eyebrow="06 · Certifications" title="Continued learning" />
 
         <div className="mx-auto grid max-w-3xl gap-4 sm:grid-cols-3">
           {certifications.map((cert, i) => (

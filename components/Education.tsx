@@ -6,7 +6,7 @@ export default function Education() {
   return (
     <section id="education" className="section-pad relative">
       <div className="container">
-        <SectionHeading eyebrow="06 · Education" title="Academic record" />
+        <SectionHeading eyebrow="07 · Education" title="Academic record" />
 
         <div className="mx-auto grid max-w-4xl gap-5 sm:grid-cols-3">
           {education.map((item, i) => (
