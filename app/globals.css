@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Dark theme (default) — "night console" palette */
+  --base: 8 11 15;            /* #080B0F */
+  --surface: 15 21 27;        /* #0F151B */
+  --surface-raised: 20 27 35; /* #141B23 */
+  --ink: 228 235 240;         /* #E4EBF0 */
+  --ink-muted: 138 151 163;   /* #8A97A3 */
+  --line: 40 54 66;           /* #283642 */
+  --cyan: 94 234 212;         /* #5EEAD4 */
+  --violet: 167 139 250;      /* #A78BFA */
+  --amber: 245 165 36;        /* #F5A524 */
+}
+
+html.light {
+  --base: 246 248 250;        /* #F6F8FA */
+  --surface: 255 255 255;     /* #FFFFFF */
+  --surface-raised: 255 255 255;
+  --ink: 15 23 31;            /* #0F171F */
+  --ink-muted: 90 103 116;    /* #5A6774 */
+  --line: 224 230 236;        /* #E0E6EC */
+  --cyan: 13 148 136;         /* #0D9488 */
+  --violet: 124 58 237;       /* #7C3AED */
+  --amber: 217 119 6;         /* #D97706 */
+}
+
+* {
+  border-color: rgb(var(--line));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--base));
+  color: rgb(var(--ink));
+}
+
+::selection {
+  background-color: rgb(var(--cyan) / 0.25);
+  color: rgb(var(--ink));
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgb(var(--base));
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--line));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.glass {
+  background: linear-gradient(180deg, rgb(var(--surface) / 0.72), rgb(var(--surface) / 0.5));
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  border: 1px solid rgb(var(--line) / 0.8);
+}
+
+.text-gradient {
+  background-image: linear-gradient(100deg, rgb(var(--cyan)), rgb(var(--violet)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(var(--line) / 0.7) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid rgb(var(--cyan));
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.section-pad {
+  padding-top: clamp(4rem, 8vw, 7rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: rgb(var(--cyan));
+}
