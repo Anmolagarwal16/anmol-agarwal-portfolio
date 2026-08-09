@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 
 import { profile } from '@/lib/data';
-import { Reveal, SectionHeading } from './Reveal';
+import { Reveal } from './Reveal';
 
 const contactMethods = [
   {
@@ -54,7 +54,9 @@ export default function Contact() {
 
   const [statusMessage, setStatusMessage] = useState('');
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>
+  ) => {
     e.preventDefault();
 
     setStatus('sending');
@@ -62,14 +64,27 @@ export default function Contact() {
 
     const formData = new FormData(e.currentTarget);
 
-    formData.append(
-      'access_key',
-      '39683b12-82c1-423d-89fc-5639236c0ff3'
-    );
+    const accessKey =
+      process.env.NEXT_PUBLIC_WEB3FORMS_KEY;
+
+    if (!accessKey) {
+      setStatus('error');
+      setStatusMessage(
+        'Contact form configuration is missing. Please try again later.'
+      );
+      console.error(
+        'NEXT_PUBLIC_WEB3FORMS_KEY is not configured.'
+      );
+      return;
+    }
+
+    formData.append('access_key', accessKey);
 
     formData.append(
       'subject',
-      `New Portfolio Inquiry from ${form.name || 'Website Visitor'}`
+      `New Portfolio Inquiry from ${
+        form.name || 'Website Visitor'
+      }`
     );
 
     formData.append(
@@ -115,7 +130,10 @@ export default function Contact() {
         );
       }
     } catch (error) {
-      console.error('Contact form error:', error);
+      console.error(
+        'Contact form error:',
+        error
+      );
 
       setStatus('error');
 
@@ -126,13 +144,29 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="section-padding">
-      <div className="container">
-        <SectionHeading
-          eyebrow="08 · Contact"
-          title="Let's talk data"
-          description="Open to Data Analyst, Data Scientist, and Software Engineer roles — reach out any way that's easy for you."
-        />
+    <section
+      id="contact"
+      className="py-24"
+    >
+      <div className="mx-auto max-w-6xl px-6">
+        {/* Section Heading */}
+        <Reveal>
+          <div className="mb-12">
+            <p className="mb-2 font-mono text-xs uppercase tracking-[0.2em] text-cyan">
+              Get In Touch
+            </p>
+
+            <h2 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+              Let&apos;s work together.
+            </h2>
+
+            <p className="mt-4 max-w-2xl text-sm leading-7 text-ink-muted">
+              Have a project, opportunity, or just want to
+              connect? Send me a message and I&apos;ll get back
+              to you soon.
+            </p>
+          </div>
+        </Reveal>
 
         <div className="mx-auto mt-12 grid max-w-5xl gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           {/* Contact Methods */}
